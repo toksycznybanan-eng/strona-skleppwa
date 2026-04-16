@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Twój Sklep Online</title>
+    <style>
+        /* Podstawowe style */
+        :root {
+            --primary-color: #2563eb;
+            --dark-color: #1e293b;
+            --light-bg: #f8fafc;
+            --text-main: #334155;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--light-bg);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* Nawigacja */
+        header {
+            background: #fff;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        nav a {
+            margin-left: 20px;
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 500;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                        url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero h1 { font-size: 3rem; margin-bottom: 10px; }
+        .btn-shop {
+            background: var(--primary-color);
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        /* Siatka produktów */
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 200px;
+            background: #eee;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-title {
+            font-size: 1.1rem;
+            margin: 0 0 10px 0;
+        }
+
+        .price {
+            color: var(--primary-color);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .add-to-cart {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            background: var(--dark-color);
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            margin-top: 15px;
+            border-radius: 5px;
+            font-size: 0.9rem;
+        }
+
+        /* Stopka */
+        footer {
+            background: var(--dark-color);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 60px;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            header { flex-direction: column; gap: 10px; }
+            nav a { margin: 0 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo">E-SKLEP</a>
+        <nav>
+            <a href="#">Nowości</a>
+            <a href="#">Kategorie</a>
+            <a href="#">Kontakt</a>
+            <a href="#" style="color: var(--primary-color);">Koszyk (0)</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Witaj w naszym sklepie!</h1>
+        <p>Najlepsze produkty w zasięgu Twojej ręki.</p>
+        <br>
+        <a href="#produkty" class="btn-shop">Sprawdź ofertę</a>
+    </section>
+
+    <div class="container" id="produkty">
+        <h2 class="section-title">Polecane Produkty</h2>
+        
+        <div class="products-grid">
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=400&q=80" alt="Produkt" class="product-img">
+                <div class="product-info">
+                    <h3 class="product-title">Zegarek Minimalist</h3>
+                    <div class="price">299,00 zł</div>
+                    <a href="#" class="add-to-cart">Dodaj do koszyka</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=400&q=80" alt="Produkt" class="product-img">
+                <div class="product-info">
+                    <h3 class="product-title">Słuchawki Premium</h3>
+                    <div class="price">549,00 zł</div>
+                    <a href="#" class="add-to-cart">Dodaj do koszyka</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1526170315870-ef68971ef02d?auto=format&fit=crop&w=400&q=80" alt="Produkt" class="product-img">
+                <div class="product-info">
+                    <h3 class="product-title">Aparat Retro</h3>
+                    <div class="price">1 200,00 zł</div>
+                    <a href="#" class="add-to-cart">Dodaj do koszyka</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=400&q=80" alt="Produkt" class="product-img">
+                <div class="product-info">
+                    <h3 class="product-title">Buty Sportowe</h3>
+                    <div class="price">399,00 zł</div>
+                    <a href="#" class="add-to-cart">Dodaj do koszyka</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 E-SKLEP. Wszystkie prawa zastrzeżone.</p>
+    </footer>
+
+</body>
+</html>
